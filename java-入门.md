@@ -11,3 +11,8 @@
 `int i1 = Interger.valueOf(s1);`    
 `String s2 =Integer.toString(i1);`        
 
+---------------包装类 比较比较用 equals方法-----------           
+`Integer i1 = new Integer(1234);`             
+`Integer i2 = new Integer(1234);`          
+`System.out.println(i1.equals(i2));`      
+--------------- 抽象类-----------           
