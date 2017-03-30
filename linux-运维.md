@@ -1,1 +1,51 @@
-linux 
+rsync inotify 实时同步
+
+### 1、环境及相关软件介绍  
+操作系统：CentOS-7  
+源服务器（主推送）：139.129.97.124  
+目标服务器（副备份）：118.190.47.106.22  
+
+### 2、（副备份)服务器安装与配置
+
+`# sudo yum install rsync    #centos系统默认已安装`  
+
+`# cat /etc/rsyncd.conf`  
+
+***
+`uid = root`  
+`gid = root`  
+`use chroot = no #不使用chroot，不用root权限`  
+`max connections =0`  
+`log file =/var/log/rsyncd.log`  
+`pid file =/var/run/rsyncd.pid`  
+`lock file=/var/run/rsyncd.lock`  
+
+`[home] #模块名，在源服务器指定这个名字`  
+`path =/home/test_tongbu/  #备份目录`  
+`read only = no #设置本地备份目录为读写权限`  
+`list =false`  
+`hosts allow =*`  
+`auth users =root  #指定数据同步用户`  
+`secrets file = /etc/rsync.password  #指定数据同步用户信息文件`  
+
+***
+
+
+ #创建认证文件
+
+`# sudo vim /etc/rsync.password`  
+`root:123456      #格式是用户名：密码`  
+`# sudo chmod 600 /etc/rsyncd.pass      #属主要有权限读这个文件，否则会报没权限`  
+
+`* rsync daemon #启动rsync `  
+ 
+`#，查看是否启动，有rsync监听端口说明正常：`  
+`# sudo netstat -antp |grep rsync`  
+`tcp        0      0 0.0.0.0:873             0.0.0.0:*               LISTEN      20097/rsync   `  
+`tcp6       0      0 :::873                  :::*                    LISTEN      20097/rsync   `   
+### 3、（主推送）服务器安装与配置
+`# sudo vi /etc/rsyncd.pass`  
+`123456     #只写密码`  
+`# sudo chmod 600/etc/rsyncd.pass`  
+#基本配置完成，测试否能推送
+rsync -avzP --password-file=/etc/rsync.password --delete /home/test_tongbu/ root@118.190.47.106::home
