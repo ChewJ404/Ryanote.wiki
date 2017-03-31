@@ -51,6 +51,7 @@ rsync inotify 实时同步
 rsync -avzP --password-file=/etc/rsync.password --delete /home/test_tongbu/ root@118.190.47.106::home
 ### 4、（主推送）安装inotify-tools    
 `yum install inotify-tools --enablerepo=epel`    
+[backup_to_other](https://github.com/kellieone/Ryanote/blob/master/backup_to_other.sh)  
 `bash -x backup_to_other.sh   `  
 而后给此脚本执行权限，并执行即可：  
 `# chmod u+x /home/backup_to_other.s`  
