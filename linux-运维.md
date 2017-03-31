@@ -49,6 +49,14 @@ rsync inotify 实时同步
 `# sudo chmod 600/etc/rsyncd.pass`  
 #基本配置完成，测试否能推送
 rsync -avzP --password-file=/etc/rsync.password --delete /home/test_tongbu/ root@118.190.47.106::home
-### 4、（主推送）安装inotify-tools
-yum install inotify-tools --enablerepo=epel
-bash -x backup_to_other.sh 
+### 4、（主推送）安装inotify-tools    
+`yum install inotify-tools --enablerepo=epel`    
+`bash -x backup_to_other.sh   `  
+而后给此脚本执行权限，并执行即可：  
+`# chmod u+x /home/backup_to_other.s`  
+`# /home/backup_to_other.s &`  
+如果想让此功能可以在开机时自动启动，则可以通过如下方式进行：  
+`# echo '/home/backup_to_other.s &' >> /etc/rc.d/rc.local`  
+`jobs------------查看在后台执行的进程`  
+`fg %n----------将后台执行进程n调到前台执行`  
+`bg %n---------将在后台挂起的进程，继续执行`  
