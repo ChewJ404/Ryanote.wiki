@@ -15,3 +15,20 @@ https://cn.ultraiso.net/
 `linuxefi /images/pxeboot/vmlinuz inst.stage2=hd:/dev/sdd4 nomodeset quiet`  
 `initrdefi /images/pxeboot/initrd.img`  
 再按 ctrl+x   安装
+二:配置网络  
+1 cd /etc/sysconfig/network-scripts/
+vim ifcfg-enp0s3  
+
+`TYPE=Ethernet`  
+`BOOTPROTO=static`  
+`IPADDR=192.168.1.101`  
+`NETMASK=255.255.255.0`  
+`NETWORK=192.168.1.0`  
+`NAME=enp0s3`  
+`DEVICE=enp0s3`  
+`ONBOOT=yes`  
+`DNS1=114.114.114.114`  
+
+保存 然后重启网络服务systemctl restart network  
+
+ping baidu.com  测试是否成功  
