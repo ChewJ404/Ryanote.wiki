@@ -8,7 +8,7 @@ https://cn.ultraiso.net/
 `initrdefi /images/pxeboot/initrd.img`  
 改为  
 `setparams 'Install CentOS linux 7'`  
-`linuxefi /images/pxeboot/vmlinuz`  linux dd nomodeset quiet
+`linuxefi /images/pxeboot/vmlinuz`  linux dd nomodeset quiet  
 `initrdefi /images/pxeboot/initrd.img`   
 再按 ctrl+x 查看 U盘 盘号  
 `setparams 'Install CentOS Linux 7'`  
